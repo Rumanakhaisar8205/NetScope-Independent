@@ -1,0 +1,39 @@
+{
+  "packet_count": 770000,
+  "trials": 3,
+  "platform": "Linux x86_64",
+  "timing": "Capture read, classification, filtering, and PCAP write; excludes JSON serialization.",
+  "verified_byte_identity": true,
+  "rows": [
+    {
+      "workers": "1 worker",
+      "elapsed": 0.668444202,
+      "throughput": 1151928.6092932555,
+      "trials": [
+        0.721132762,
+        0.666392894,
+        0.668444202
+      ]
+    },
+    {
+      "workers": "4 workers",
+      "elapsed": 0.994775028,
+      "throughput": 774044.360108324,
+      "trials": [
+        0.867586092,
+        0.994775028,
+        1.328005881
+      ]
+    },
+    {
+      "workers": "8 workers",
+      "elapsed": 2.753909299,
+      "throughput": 279602.52731620555,
+      "trials": [
+        3.018110277,
+        1.989885913,
+        2.753909299
+      ]
+    }
+  ]
+}

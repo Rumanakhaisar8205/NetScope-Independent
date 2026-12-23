@@ -1,0 +1,7 @@
+services:
+  netscope:
+    build: .
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      NETSCOPE_LOCAL_UPLOADS: "0"

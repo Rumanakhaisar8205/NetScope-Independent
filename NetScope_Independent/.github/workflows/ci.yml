@@ -1,0 +1,42 @@
+name: NetScope build and tests
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Native build (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p build
+          g++ -std=c++17 -O2 -pthread -Wall -Wextra -Wpedantic src/netscope.cpp -o build/dpi_engine
+      - name: Native build (Windows MSVC)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cmake -S . -B cmake-build
+          cmake --build cmake-build --config Release
+          New-Item -ItemType Directory -Force build
+          Copy-Item cmake-build/Release/dpi_engine.exe build/dpi_engine.exe
+      - name: Generate fixture and install dependencies
+        run: |
+          python tools/generate_capture.py
+          python -m pip install -r requirements-dev.txt
+      - name: Build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Native and API integration
+        run: python -m unittest discover -s tests -v

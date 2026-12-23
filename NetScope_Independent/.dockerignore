@@ -1,0 +1,12 @@
+.git
+.venv
+.netscope-data
+build
+**/__pycache__
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+*.pcap
+!test_dpi.pcap
+*.zip
+.env
